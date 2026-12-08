@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="EquipmentManager.Application/EquipmentManager.Application.csproj" />
+  <Project Path="EquipmentManager.Domain/EquipmentManager.Domain.csproj" />
+  <Project Path="EquipmentManager.Infrastructure/EquipmentManager.Infrastructure.csproj" />
+  <Project Path="EquipmentManager/EquipmentManager.View.csproj" />
+</Solution>
