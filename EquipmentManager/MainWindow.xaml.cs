@@ -1,4 +1,5 @@
-﻿using System.Windows;
+﻿using EquipmentManager.View.ViewModels;
+using System.Windows;
 
 namespace EquipmentManager
 {
@@ -7,9 +8,10 @@ namespace EquipmentManager
     /// </summary>
     public partial class MainWindow : Window
     {
-        public MainWindow()
+        public MainWindow(MainWindowViewModel mainWindowViewModel)
         {
             InitializeComponent();
+            DataContext = mainWindowViewModel;
         }
     }
 }
