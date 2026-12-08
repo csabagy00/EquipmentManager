@@ -1,4 +1,6 @@
-﻿using EquipmentManager.Infrastructure.Data;
+﻿using EquipmentManager.Application.Interfaces;
+using EquipmentManager.Infrastructure.Data;
+using EquipmentManager.Infrastructure.Data.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -36,6 +38,7 @@ namespace EquipmentManager.View
                         options.UseSqlServer(connectionString));
 
                     services.AddTransient<MainWindow>();
+                    services.AddScoped<IEquipmentRepository, EquipmentRepository>();
                 })
                 .Build();
 
