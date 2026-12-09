@@ -11,9 +11,22 @@
             <RowDefinition />
             <RowDefinition />
         </Grid.RowDefinitions>
-        
-        <TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24">Text</TextBlock>
 
-        <Button Grid.Row="1"  Height="20" Width="60">Send</Button>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition />
+                <RowDefinition />
+                <RowDefinition />
+            </Grid.RowDefinitions>
+            
+            <TextBox Grid.Row="0" Height="25" Width="100" Text="{Binding Name}"></TextBox>
+            <TextBox Grid.Row="1" Height="25" Width="100" Text="{Binding SerialNumber}"></TextBox>
+            <ComboBox Grid.Row="2" Height="25" Width="100" 
+                      ItemsSource="{Binding StatusOptions}" SelectedItem="{Binding Status, Mode=TwoWay}"></ComboBox>
+        </Grid>
+        
+        <!--<TextBlock HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="24">Text</TextBlock>-->
+
+        <Button Grid.Row="1"  Height="20" Width="60" Command="{Binding AddEquipmentCommand}">Send</Button>
     </Grid>
 </Window>
