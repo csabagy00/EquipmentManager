@@ -1,7 +1,7 @@
 ﻿using EquipmentManager.Application.Interfaces;
+using EquipmentManager.View.ViewModels;
 using EquipmentManager.Infrastructure.Data;
 using EquipmentManager.Infrastructure.Data.Repositories;
-using EquipmentManager.View.ViewModels;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -38,6 +38,7 @@ namespace EquipmentManager.View
                     services.AddDbContext<AppDbContext>(options =>
                         options.UseSqlServer(connectionString));
 
+                    services.AddTransient<EquipmentViewModel>();
                     services.AddTransient<MainWindowViewModel>();
                     services.AddTransient<MainWindow>();
                     services.AddScoped<IEquipmentRepository, EquipmentRepository>();

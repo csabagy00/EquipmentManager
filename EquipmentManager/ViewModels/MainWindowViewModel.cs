@@ -1,19 +1,25 @@
-﻿using EquipmentManager.Application.Interfaces;
-using EquipmentManager.Domain.Enums;
+﻿using EquipmentManager.Domain.Enums;
 using EquipmentManager.View.Commands;
 using EquipmentManager.Domain.Entities;
 
 namespace EquipmentManager.View.ViewModels;
 
-public class MainWindowViewModel
+public class MainWindowViewModel : ViewModelBase
 {
-    private readonly IEquipmentRepository _equipmentRepository;
+    //private readonly IEquipmentRepository _equipmentRepository;
+    private EquipmentViewModel _equipmentVM;
+    public EquipmentViewModel EquipmentVM
+    {
+        get => _equipmentVM;
+        set { _equipmentVM = value; OnPropertyChanged(); }
+    }
 
     public RelayCommand AddEquipmentCommand { get; set; }
 
-    public MainWindowViewModel(IEquipmentRepository equipmentRepository)
+    public MainWindowViewModel(EquipmentViewModel equipmentVM)
     {
-        _equipmentRepository = equipmentRepository;
+        // = equipmentRepository;
+        _equipmentVM = equipmentVM;
         AddEquipmentCommand = new RelayCommand(AddEquipment, CanAddEquipment);
     }
 
@@ -44,7 +50,7 @@ public class MainWindowViewModel
     private void AddEquipment()
     {
         Equipment equipment = new Equipment(Name, SerialNumber, Status);
-        _equipmentRepository.AddAsync(equipment);
+        //_equipmentRepository.AddAsync(equipment);
     }
 
     private bool CanAddEquipment() => true;
