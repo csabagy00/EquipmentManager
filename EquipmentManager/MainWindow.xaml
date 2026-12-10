@@ -9,7 +9,12 @@
         Title="Equipment Manager" Height="800" Width="1200"
         Background="Teal">
     <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
         <views:MainSideBarView HorizontalAlignment="Left" VerticalAlignment="Stretch"/>
-        
-      </Grid>
+
+        <views:EquipmentView Grid.Column="1" DataContext="{Binding EquipmentVM}"/>
+    </Grid>
 </Window>
