@@ -30,8 +30,4 @@
     <ProjectReference Include="..\EquipmentManager.Infrastructure\EquipmentManager.Infrastructure.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Views\" />
-  </ItemGroup>
-
 </Project>
