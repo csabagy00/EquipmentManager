@@ -5,16 +5,24 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:EquipmentManager"
         xmlns:views="clr-namespace:EquipmentManager.View.Views"
+        xmlns:converters="clr-namespace:EquipmentManager.View.Converters"
         mc:Ignorable="d"
         Title="Equipment Manager" Height="800" Width="1200"
         Background="Teal">
+
+    <Window.Resources>
+        <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    </Window.Resources>
+    
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>
-            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*" />
         </Grid.ColumnDefinitions>
-        <views:MainSideBarView HorizontalAlignment="Left" VerticalAlignment="Stretch"/>
+        <views:MainSideBarView HorizontalAlignment="Left" VerticalAlignment="Stretch" DataContext="{Binding MainSideBarVM}"/>
 
-        <views:EquipmentView Grid.Column="1" DataContext="{Binding EquipmentVM}"/>
+        <Grid Grid.Column="1" Visibility="{Binding MainSideBarVM.IsAnySelected, Converter={StaticResource BoolToVisibilityConverter}}">
+            <views:EquipmentView  DataContext="{Binding EquipmentVM}"/>
+        </Grid>
     </Grid>
 </Window>

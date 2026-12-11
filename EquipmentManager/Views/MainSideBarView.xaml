@@ -82,21 +82,21 @@
     
     <StackPanel Background="#1A2437" MinWidth="200">
         <RadioButton Content="Dashboard" Tag="⌂"
-                     Style="{StaticResource SideBarButtonStyle}"/>
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsDashboardSelected}"/>
 
         <RadioButton Content="Equipment" Tag="▣"
-                     Style="{StaticResource SideBarButtonStyle}" />
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsEquipmentSelected}"/>
 
         <RadioButton Content="Components" Tag="◆"
-                     Style="{StaticResource SideBarButtonStyle}" />
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsComponentSelected}"/>
 
         <RadioButton Content="Technicians" Tag="♟"
-                     Style="{StaticResource SideBarButtonStyle}" />
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsTechnicianSelected}"/>
 
         <RadioButton Content="Inspections" Tag="✓"
-                     Style="{StaticResource SideBarButtonStyle}" />
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsInspectionSelected}"/>
 
         <RadioButton Content="Maintenance Task" Tag="⚒"
-                     Style="{StaticResource SideBarButtonStyle}" />
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsMaintenanceTaskSelected}"/>
     </StackPanel>
 </UserControl>
