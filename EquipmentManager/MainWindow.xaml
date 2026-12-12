@@ -6,12 +6,17 @@
         xmlns:local="clr-namespace:EquipmentManager"
         xmlns:views="clr-namespace:EquipmentManager.View.Views"
         xmlns:converters="clr-namespace:EquipmentManager.View.Converters"
+        xmlns:vm="clr-namespace:EquipmentManager.View.ViewModels"
         mc:Ignorable="d"
         Title="Equipment Manager" Height="800" Width="1200"
         Background="Teal">
 
     <Window.Resources>
         <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+
+        <DataTemplate DataType="{x:Type vm:EquipmentViewModel}">
+            <views:EquipmentView  DataContext="{Binding EquipmentVM}"/>
+        </DataTemplate>
     </Window.Resources>
     
     <Grid>
@@ -22,7 +27,7 @@
         <views:MainSideBarView HorizontalAlignment="Left" VerticalAlignment="Stretch" DataContext="{Binding MainSideBarVM}"/>
 
         <Grid Grid.Column="1" Visibility="{Binding MainSideBarVM.IsAnySelected, Converter={StaticResource BoolToVisibilityConverter}}">
-            <views:EquipmentView  DataContext="{Binding EquipmentVM}"/>
+            <ContentControl Content="{Binding CurrentViewModel}"/>
         </Grid>
     </Grid>
 </Window>

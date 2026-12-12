@@ -82,21 +82,27 @@
     
     <StackPanel Background="#1A2437" MinWidth="200">
         <RadioButton Content="Dashboard" Tag="⌂"
-                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsDashboardSelected}"/>
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsDashboardSelected}"
+                     Command="{Binding ShowDashboardCommand}"/>
 
         <RadioButton Content="Equipment" Tag="▣"
-                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsEquipmentSelected}"/>
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsEquipmentSelected}"
+                     Command="{Binding ShowEquipmentCommand}"/>
 
         <RadioButton Content="Components" Tag="◆"
-                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsComponentSelected}"/>
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsComponentSelected}"
+                     Command="{Binding ShowComponentsCommand}"/>
 
         <RadioButton Content="Technicians" Tag="♟"
-                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsTechnicianSelected}"/>
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsTechnicianSelected}"
+                     Command="{Binding ShowTechniciansCommand}"/>
 
         <RadioButton Content="Inspections" Tag="✓"
-                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsInspectionSelected}"/>
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsInspectionSelected}"
+                     Command="{Binding ShowInspectionsCommand}"/>
 
         <RadioButton Content="Maintenance Task" Tag="⚒"
-                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsMaintenanceTaskSelected}"/>
+                     Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsMaintenanceTaskSelected}"
+                     Command="{Binding ShowMaintenanceCommand}"/>
     </StackPanel>
 </UserControl>
