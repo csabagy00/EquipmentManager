@@ -1,8 +1,13 @@
 ﻿
+using EquipmentManager.View.Commands;
+using EquipmentManager.View.Enums;
+
 namespace EquipmentManager.View.ViewModels;
 
 public class MainSideBarViewModel : ViewModelBase
 {
+    private readonly Action<MainSection> _onSectionSelected;
+
     private bool _isDashboardSelected;
     public bool IsDashboardSelected
     {
@@ -49,8 +54,26 @@ public class MainSideBarViewModel : ViewModelBase
     public bool IsAnySelected
     {
         get => GetIsAnySelected();
-
         set { _isAnySeleceted = value; OnPropertyChanged(); }
+    }
+
+    public RelayCommand ShowDashboardCommand { get; set; }
+    public RelayCommand ShowEquipmentCommand { get; set; }
+    public RelayCommand ShowComponentsCommand { get; set; }
+    public RelayCommand ShowTechniciansCommand { get; set; }
+    public RelayCommand ShowInpectionsCommand { get; set; }
+    public RelayCommand ShowMaintenanceTaskCommand { get; set; }
+
+
+    public MainSideBarViewModel(Action<MainSection> onSectionSelected)
+    {
+        _onSectionSelected = onSectionSelected;
+        ShowDashboardCommand = new RelayCommand(ShowDashboardCommandFnc, ShowDashboardCommandCE);
+        ShowEquipmentCommand = new RelayCommand(ShowEquipmentCommandFnc, ShowEquipmentCommandCE);
+        ShowComponentsCommand = new RelayCommand(ShowComponentsCommandFnc, ShowComponentsCommandCE);
+        ShowTechniciansCommand = new RelayCommand(ShowTechniciansCommandFnc, ShowTechniciansCommandCE);
+        ShowInpectionsCommand = new RelayCommand(ShowInspectionsCommandFnc, ShowInspectionsCommandCE);
+        ShowMaintenanceTaskCommand = new RelayCommand(ShowMaintenanceTaskCommandFnc, ShowMaintenanceTaskCommandCE);
     }
 
     private bool GetIsAnySelected() => IsDashboardSelected ||
@@ -59,4 +82,22 @@ public class MainSideBarViewModel : ViewModelBase
             IsTechnicianSelected ||
             IsInspectionSelected ||
             IsMaintenanceSelected;
+
+    private void ShowDashboardCommandFnc() => _onSectionSelected(MainSection.Dashboard);
+    private bool ShowDashboardCommandCE() => true;
+
+    private void ShowEquipmentCommandFnc() => _onSectionSelected(MainSection.Equipments);
+    private bool ShowEquipmentCommandCE() => true;
+
+    private void ShowComponentsCommandFnc() => _onSectionSelected(MainSection.Components);
+    private bool ShowComponentsCommandCE() => true;
+
+    private void ShowTechniciansCommandFnc() => _onSectionSelected(MainSection.Technicians);
+    private bool ShowTechniciansCommandCE() => true;
+
+    private void ShowInspectionsCommandFnc() => _onSectionSelected(MainSection.Inspections);
+    private bool ShowInspectionsCommandCE() => true;
+
+    private void ShowMaintenanceTaskCommandFnc() => _onSectionSelected(MainSection.MaintenanceTask);
+    private bool ShowMaintenanceTaskCommandCE() => true;
 }
