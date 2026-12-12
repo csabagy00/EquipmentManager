@@ -1,5 +1,4 @@
-﻿
-using EquipmentManager.View.Commands;
+﻿using EquipmentManager.View.Commands;
 using EquipmentManager.View.Enums;
 
 namespace EquipmentManager.View.ViewModels;
@@ -43,11 +42,11 @@ public class MainSideBarViewModel : ViewModelBase
         set { _isInspectionSelected = value; OnPropertyChanged(); OnPropertyChanged(nameof(IsAnySelected)); }
     }
 
-    private bool _isMaintenanceSelected;
-    public bool IsMaintenanceSelected
+    private bool _isMaintenanceTaskSelected;
+    public bool IsMaintenanceTaskSelected
     {
-        get => _isMaintenanceSelected;
-        set { _isMaintenanceSelected = value; OnPropertyChanged(); OnPropertyChanged(nameof(IsAnySelected)); }
+        get => _isMaintenanceTaskSelected;
+        set { _isMaintenanceTaskSelected = value; OnPropertyChanged(); OnPropertyChanged(nameof(IsAnySelected)); }
     }
 
     private bool _isAnySeleceted;
@@ -61,7 +60,7 @@ public class MainSideBarViewModel : ViewModelBase
     public RelayCommand ShowEquipmentCommand { get; set; }
     public RelayCommand ShowComponentsCommand { get; set; }
     public RelayCommand ShowTechniciansCommand { get; set; }
-    public RelayCommand ShowInpectionsCommand { get; set; }
+    public RelayCommand ShowInspectionsCommand { get; set; }
     public RelayCommand ShowMaintenanceTaskCommand { get; set; }
 
 
@@ -72,7 +71,7 @@ public class MainSideBarViewModel : ViewModelBase
         ShowEquipmentCommand = new RelayCommand(ShowEquipmentCommandFnc, ShowEquipmentCommandCE);
         ShowComponentsCommand = new RelayCommand(ShowComponentsCommandFnc, ShowComponentsCommandCE);
         ShowTechniciansCommand = new RelayCommand(ShowTechniciansCommandFnc, ShowTechniciansCommandCE);
-        ShowInpectionsCommand = new RelayCommand(ShowInspectionsCommandFnc, ShowInspectionsCommandCE);
+        ShowInspectionsCommand = new RelayCommand(ShowInspectionsCommandFnc, ShowInspectionsCommandCE);
         ShowMaintenanceTaskCommand = new RelayCommand(ShowMaintenanceTaskCommandFnc, ShowMaintenanceTaskCommandCE);
     }
 
@@ -81,7 +80,7 @@ public class MainSideBarViewModel : ViewModelBase
             IsComponentSelected ||
             IsTechnicianSelected ||
             IsInspectionSelected ||
-            IsMaintenanceSelected;
+            IsMaintenanceTaskSelected;
 
     private void ShowDashboardCommandFnc() => _onSectionSelected(MainSection.Dashboard);
     private bool ShowDashboardCommandCE() => true;

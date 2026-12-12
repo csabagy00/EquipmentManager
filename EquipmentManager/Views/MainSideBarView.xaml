@@ -103,6 +103,6 @@
 
         <RadioButton Content="Maintenance Task" Tag="⚒"
                      Style="{StaticResource SideBarButtonStyle}" IsChecked="{Binding IsMaintenanceTaskSelected}"
-                     Command="{Binding ShowMaintenanceCommand}"/>
+                     Command="{Binding ShowMaintenanceTaskCommand}"/>
     </StackPanel>
 </UserControl>
