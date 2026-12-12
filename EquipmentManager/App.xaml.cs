@@ -38,8 +38,6 @@ namespace EquipmentManager.View
                     services.AddDbContext<AppDbContext>(options =>
                         options.UseSqlServer(connectionString));
 
-                    services.AddTransient<MainSideBarViewModel>();
-                    services.AddTransient<EquipmentViewModel>();
                     services.AddTransient<MainWindowViewModel>();
                     services.AddTransient<MainWindow>();
                     services.AddScoped<IEquipmentRepository, EquipmentRepository>();

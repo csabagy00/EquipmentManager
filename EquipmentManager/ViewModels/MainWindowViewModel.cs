@@ -18,10 +18,10 @@ public class MainWindowViewModel : ViewModelBase
         set { _mainSideBarVM = value; OnPropertyChanged(); }
     }
 
-    public MainWindowViewModel(MainSideBarViewModel mainSideBarVM, EquipmentViewModel equipmentVM)
+    public MainWindowViewModel(IEquipmentRepository equipmentRepository)
     {
-        _equipmentVM = equipmentVM;
-        _mainSideBarVM = mainSideBarVM;
+        _mainSideBarVM = new MainSideBarViewModel(ShowSection);
+        _equipmentVM = new EquipmentViewModel(equipmentRepository);
     }
     public IEnumerable<Status> StatusOptions { get; } = Enum.GetValues<Status>();
 }
