@@ -32,7 +32,6 @@ public class MainWindowViewModel : ViewModelBase
         _mainSideBarVM = new MainSideBarViewModel(ShowSection);
         _equipmentVM = new EquipmentViewModel(equipmentRepository);
     }
-    public IEnumerable<Status> StatusOptions { get; } = Enum.GetValues<Status>();
 
     private void ShowSection(MainSection section)
     {

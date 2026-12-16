@@ -15,7 +15,7 @@
         <converters:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
 
         <DataTemplate DataType="{x:Type vm:EquipmentViewModel}">
-            <views:EquipmentView  DataContext="{Binding EquipmentVM}"/>
+            <views:EquipmentView />
         </DataTemplate>
     </Window.Resources>
     
