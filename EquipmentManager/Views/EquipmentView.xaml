@@ -5,7 +5,7 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:local="clr-namespace:EquipmentManager.View.Views"
              xmlns:vm="clr-namespace:EquipmentManager.View.ViewModels"
-             xmlns:views="clr-namespace:EquipmentManager.View.Views"
+             xmlns:views="clr-namespace:EquipmentManager.View.Views" d:DataContext="{d:DesignInstance Type=vm:EquipmentViewModel}"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800" Background="Teal">
 
@@ -35,6 +35,10 @@
 
                             <Trigger Property="IsChecked" Value="True">
                                 <Setter TargetName="ButtonBorder" Property="Background" Value="#405777"/>
+                            </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.2"/>
                             </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
@@ -69,6 +73,10 @@
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="ButtonBorder" Property="Background" Value="#405777"/>
                             </Trigger>
+
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="ButtonBorder" Property="Opacity" Value="0.2"/>
+                            </Trigger>
                         </ControlTemplate.Triggers>
                     </ControlTemplate>
                 </Setter.Value>
@@ -77,6 +85,7 @@
 
         <DataTemplate DataType="{x:Type vm:EquipmentViewModel}">
                 <DataGrid ItemsSource="{Binding Equipments}" Height="200" Width="800"
+                          SelectedItem="{Binding SelectedEquipment}"
                           AutoGenerateColumns="False"
                           IsReadOnly="True"
                           CanUserAddRows="False"
@@ -118,9 +127,9 @@
 
             <RadioButton Content="➕" Height="50" Width="50" Margin="5" ToolTip="Add item" Command="{Binding ShowAddEquipmentCommand}"/>
 
-            <RadioButton Content="✏️" Height="50" Width="50" Margin="5" ToolTip="Update item" Command="{Binding ShowUpdateEquipmentCommand}"/>
+            <RadioButton Content="✏️" Height="50" Width="50" Margin="5" ToolTip="Update item" Command="{Binding ShowUpdateEquipmentCommand}" IsEnabled="{Binding IsSelectedEquipmentHasValue}" />
 
-            <RadioButton Content="✖" Height="50" Width="50" Margin="5" ToolTip="Remove item" Command="{Binding ShowRemoveEquipmentCommand}"/>
+            <Button Content="✖" Height="50" Width="50" Margin="5" ToolTip="Remove item" Command="{Binding ShowRemoveEquipmentCommand}" IsEnabled="{Binding IsSelectedEquipmentHasValue}"/>
 
             <Button Content="🗘" Height="50" Width="50" Margin="5" ToolTip="Refresh" Command="{Binding RefreshEquipmentsCommand}"/>
         </StackPanel>

@@ -15,6 +15,26 @@ public class EquipmentViewModel : ViewModelBase
         set { _equipments = value; OnPropertyChanged(); }
     }
 
+    private Equipment? _selectedEquipment;
+    public Equipment? SelectedEquipment
+    {
+        get => _selectedEquipment;
+        set 
+        { 
+            _selectedEquipment = value;
+            IsSelectedEquipmentHasValue = SelectedEquipment != null;
+            OnPropertyChanged();
+            OnPropertyChanged(nameof(IsSelectedEquipmentHasValue));
+        }
+    }
+
+    private bool _isSelectedEquipmentHasValue;
+    public bool IsSelectedEquipmentHasValue
+    {
+        get => _isSelectedEquipmentHasValue;
+        set { _isSelectedEquipmentHasValue = value; OnPropertyChanged(); }
+    }
+
     private object? _currentEquipmentView;
     public object? CurrentEquipmentView
     {
@@ -56,6 +76,7 @@ public class EquipmentViewModel : ViewModelBase
     {
         var list = await _repository.GetAllAsync();
         Equipments = new ObservableCollection<Equipment>(list);
+        SelectedEquipment = null;
     }
 
     private void RefreshEquipmentsFnc() => RefreshEquipments();
