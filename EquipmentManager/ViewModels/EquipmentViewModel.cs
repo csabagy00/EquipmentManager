@@ -1,6 +1,7 @@
 ﻿using EquipmentManager.Application.Interfaces;
 using EquipmentManager.Domain.Entities;
 using EquipmentManager.View.Commands;
+using EquipmentManager.View.Enums;
 using System.Collections.ObjectModel;
 
 namespace EquipmentManager.View.ViewModels;
@@ -14,7 +15,25 @@ public class EquipmentViewModel : ViewModelBase
         set { _equipments = value; OnPropertyChanged(); }
     }
 
+    private object? _currentEquipmentView;
+    public object? CurrentEquipmentView
+    {
+        get => _currentEquipmentView;
+        set { _currentEquipmentView = value; OnPropertyChanged(); }
+    }
+
+    private AddEquipmentViewModel _addEquipmentVm;
+    public AddEquipmentViewModel AddEquipmentVM
+    {
+        get => _addEquipmentVm;
+        set { _addEquipmentVm = value; OnPropertyChanged(); }
+    }
+
     public RelayCommand RefreshEquipmentsCommand { get; set; }
+    public RelayCommand ShowAllEquipmentCommnad { get; set; }
+    public RelayCommand ShowAddEquipmentCommand { get; set; }
+    public RelayCommand ShowUpdateEquipmentCommand { get; set; }
+    public RelayCommand ShowRemoveEquipmentCommand { get; set; }
 
     private readonly IEquipmentRepository _repository;
 
@@ -23,7 +42,14 @@ public class EquipmentViewModel : ViewModelBase
         _repository = repository;
         RefreshEquipments();
 
+        AddEquipmentVM = new AddEquipmentViewModel(_repository);
+
         RefreshEquipmentsCommand = new RelayCommand(RefreshEquipmentsFnc, RefreshEquipmentsCE);
+
+        ShowAllEquipmentCommnad = new RelayCommand(ShowAllEquipmentFnc, ShowAllEquipmentCE);
+        ShowAddEquipmentCommand = new RelayCommand(ShowAddEquipmentFnc, ShowAddEquipmentCE);
+        ShowUpdateEquipmentCommand = new RelayCommand(ShowUpdateEquipmentFnc, ShowUpdateEquipmentCE);
+        ShowRemoveEquipmentCommand = new RelayCommand(ShowRemoveEquipmentFnc, ShowRemoveEquipmentCE);
     }
 
     public async void RefreshEquipments()
@@ -34,4 +60,37 @@ public class EquipmentViewModel : ViewModelBase
 
     private void RefreshEquipmentsFnc() => RefreshEquipments();
     private bool RefreshEquipmentsCE() => true;
+
+    private bool ShowAllEquipmentCE() => true;
+    private void ShowAllEquipmentFnc() => ShowSection(TopSection.All);
+
+    private bool ShowAddEquipmentCE() => true;
+    private void ShowAddEquipmentFnc() => ShowSection(TopSection.Add);
+
+    private bool ShowUpdateEquipmentCE() => true;
+    private void ShowUpdateEquipmentFnc() => ShowSection(TopSection.Update);
+
+    private bool ShowRemoveEquipmentCE() => true;
+    private void ShowRemoveEquipmentFnc() => ShowSection(TopSection.Remove);
+
+    private void ShowSection(TopSection section)
+    {
+        switch (section)
+        {
+            case TopSection.All:
+                CurrentEquipmentView = this;
+                break;
+            case TopSection.Add:
+                CurrentEquipmentView = AddEquipmentVM;
+                break;
+            case TopSection.Update:
+                CurrentEquipmentView = null;
+                break;
+            case TopSection.Remove:
+                CurrentEquipmentView = null;
+                break;
+            default:
+                break;
+        }
+    }
 }
