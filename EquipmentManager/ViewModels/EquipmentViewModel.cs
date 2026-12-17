@@ -53,7 +53,7 @@ public class EquipmentViewModel : ViewModelBase
     public RelayCommand ShowAllEquipmentCommnad { get; set; }
     public RelayCommand ShowAddEquipmentCommand { get; set; }
     public RelayCommand ShowUpdateEquipmentCommand { get; set; }
-    public RelayCommand ShowRemoveEquipmentCommand { get; set; }
+    public RelayCommand RemoveEquipmentCommand { get; set; }
 
     private readonly IEquipmentRepository _repository;
 
@@ -69,7 +69,7 @@ public class EquipmentViewModel : ViewModelBase
         ShowAllEquipmentCommnad = new RelayCommand(ShowAllEquipmentFnc, ShowAllEquipmentCE);
         ShowAddEquipmentCommand = new RelayCommand(ShowAddEquipmentFnc, ShowAddEquipmentCE);
         ShowUpdateEquipmentCommand = new RelayCommand(ShowUpdateEquipmentFnc, ShowUpdateEquipmentCE);
-        ShowRemoveEquipmentCommand = new RelayCommand(ShowRemoveEquipmentFnc, ShowRemoveEquipmentCE);
+        RemoveEquipmentCommand = new RelayCommand(RemoveEquipmentFnc, RemoveEquipmentCE);
     }
 
     public async void RefreshEquipments()
@@ -91,8 +91,14 @@ public class EquipmentViewModel : ViewModelBase
     private bool ShowUpdateEquipmentCE() => true;
     private void ShowUpdateEquipmentFnc() => ShowSection(TopSection.Update);
 
-    private bool ShowRemoveEquipmentCE() => true;
-    private void ShowRemoveEquipmentFnc() => ShowSection(TopSection.Remove);
+    private bool RemoveEquipmentCE() => true;
+    private async void RemoveEquipmentFnc()
+    {
+        if (SelectedEquipment is not null)
+            await _repository.DeleteAsync(SelectedEquipment.Id);
+
+        RefreshEquipments();
+    }
 
     private void ShowSection(TopSection section)
     {
@@ -105,9 +111,6 @@ public class EquipmentViewModel : ViewModelBase
                 CurrentEquipmentView = AddEquipmentVM;
                 break;
             case TopSection.Update:
-                CurrentEquipmentView = null;
-                break;
-            case TopSection.Remove:
                 CurrentEquipmentView = null;
                 break;
             default:
