@@ -40,7 +40,7 @@ public class AddEquipmentViewModel : ViewModelBase
         AddEquipmentCommand = new RelayCommand(AddEquipmentFnc, AddEquipmentCE);
     }
 
-    private bool AddEquipmentCE() => Name != string.Empty && SerialNumber != string.Empty && Status != null;
+    private bool AddEquipmentCE() => true;
 
     private async void AddEquipmentFnc()
     {
