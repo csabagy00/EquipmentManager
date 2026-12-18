@@ -49,6 +49,13 @@ public class EquipmentViewModel : ViewModelBase
         set { _addEquipmentVm = value; OnPropertyChanged(); }
     }
 
+    private UpdateEquipmentViewModel _updateEquipmentVm;
+    public UpdateEquipmentViewModel UpdateEquipmentVM
+    {
+        get => _updateEquipmentVm;
+        set { _updateEquipmentVm = value; OnPropertyChanged(); }
+    }
+
     public RelayCommand RefreshEquipmentsCommand { get; set; }
     public RelayCommand ShowAllEquipmentCommnad { get; set; }
     public RelayCommand ShowAddEquipmentCommand { get; set; }
@@ -63,6 +70,7 @@ public class EquipmentViewModel : ViewModelBase
         RefreshEquipments();
 
         AddEquipmentVM = new AddEquipmentViewModel(_repository);
+        UpdateEquipmentVM = new UpdateEquipmentViewModel(_repository);
 
         RefreshEquipmentsCommand = new RelayCommand(RefreshEquipmentsFnc, RefreshEquipmentsCE);
 
@@ -76,7 +84,7 @@ public class EquipmentViewModel : ViewModelBase
     {
         var list = await _repository.GetAllAsync();
         Equipments = new ObservableCollection<Equipment>(list);
-        SelectedEquipment = null;
+        ClearSelected();
     }
 
     private void RefreshEquipmentsFnc() => RefreshEquipments();
@@ -105,16 +113,21 @@ public class EquipmentViewModel : ViewModelBase
         switch (section)
         {
             case TopSection.All:
+                ClearSelected();
                 CurrentEquipmentView = this;
                 break;
             case TopSection.Add:
+                ClearSelected();
                 CurrentEquipmentView = AddEquipmentVM;
                 break;
             case TopSection.Update:
-                CurrentEquipmentView = null;
+                UpdateEquipmentVM.InjectSelectedEquipment(SelectedEquipment!);
+                CurrentEquipmentView = UpdateEquipmentVM;
                 break;
             default:
                 break;
         }
     }
+
+    private void ClearSelected() => SelectedEquipment = null;
 }
