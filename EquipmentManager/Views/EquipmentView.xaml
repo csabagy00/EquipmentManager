@@ -114,6 +114,10 @@
         <DataTemplate DataType="{x:Type vm:AddEquipmentViewModel}">
             <views:AddEquipmentView />
         </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:UpdateEquipmentViewModel}">
+            <views:UpdateEquipmentView />
+        </DataTemplate>
     </UserControl.Resources>
     
     <Grid>
