@@ -49,11 +49,18 @@ public class EquipmentViewModel : ViewModelBase
         set { _addEquipmentVm = value; OnPropertyChanged(); }
     }
 
+    private UpdateEquipmentViewModel _updateEquipmentVm;
+    public UpdateEquipmentViewModel UpdateEquipmentVM
+    {
+        get => _updateEquipmentVm;
+        set { _updateEquipmentVm = value; OnPropertyChanged(); }
+    }
+
     public RelayCommand RefreshEquipmentsCommand { get; set; }
     public RelayCommand ShowAllEquipmentCommnad { get; set; }
     public RelayCommand ShowAddEquipmentCommand { get; set; }
     public RelayCommand ShowUpdateEquipmentCommand { get; set; }
-    public RelayCommand ShowRemoveEquipmentCommand { get; set; }
+    public RelayCommand RemoveEquipmentCommand { get; set; }
 
     private readonly IEquipmentRepository _repository;
 
@@ -63,20 +70,21 @@ public class EquipmentViewModel : ViewModelBase
         RefreshEquipments();
 
         AddEquipmentVM = new AddEquipmentViewModel(_repository);
+        UpdateEquipmentVM = new UpdateEquipmentViewModel(_repository);
 
         RefreshEquipmentsCommand = new RelayCommand(RefreshEquipmentsFnc, RefreshEquipmentsCE);
 
         ShowAllEquipmentCommnad = new RelayCommand(ShowAllEquipmentFnc, ShowAllEquipmentCE);
         ShowAddEquipmentCommand = new RelayCommand(ShowAddEquipmentFnc, ShowAddEquipmentCE);
         ShowUpdateEquipmentCommand = new RelayCommand(ShowUpdateEquipmentFnc, ShowUpdateEquipmentCE);
-        ShowRemoveEquipmentCommand = new RelayCommand(ShowRemoveEquipmentFnc, ShowRemoveEquipmentCE);
+        RemoveEquipmentCommand = new RelayCommand(RemoveEquipmentFnc, RemoveEquipmentCE);
     }
 
     public async void RefreshEquipments()
     {
         var list = await _repository.GetAllAsync();
         Equipments = new ObservableCollection<Equipment>(list);
-        SelectedEquipment = null;
+        ClearSelected();
     }
 
     private void RefreshEquipmentsFnc() => RefreshEquipments();
@@ -91,27 +99,35 @@ public class EquipmentViewModel : ViewModelBase
     private bool ShowUpdateEquipmentCE() => true;
     private void ShowUpdateEquipmentFnc() => ShowSection(TopSection.Update);
 
-    private bool ShowRemoveEquipmentCE() => true;
-    private void ShowRemoveEquipmentFnc() => ShowSection(TopSection.Remove);
+    private bool RemoveEquipmentCE() => true;
+    private async void RemoveEquipmentFnc()
+    {
+        if (SelectedEquipment is not null)
+            await _repository.DeleteAsync(SelectedEquipment.Id);
+
+        RefreshEquipments();
+    }
 
     private void ShowSection(TopSection section)
     {
         switch (section)
         {
             case TopSection.All:
+                ClearSelected();
                 CurrentEquipmentView = this;
                 break;
             case TopSection.Add:
+                ClearSelected();
                 CurrentEquipmentView = AddEquipmentVM;
                 break;
             case TopSection.Update:
-                CurrentEquipmentView = null;
-                break;
-            case TopSection.Remove:
-                CurrentEquipmentView = null;
+                UpdateEquipmentVM.InjectSelectedEquipment(SelectedEquipment!);
+                CurrentEquipmentView = UpdateEquipmentVM;
                 break;
             default:
                 break;
         }
     }
+
+    private void ClearSelected() => SelectedEquipment = null;
 }

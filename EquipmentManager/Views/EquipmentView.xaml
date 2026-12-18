@@ -114,6 +114,10 @@
         <DataTemplate DataType="{x:Type vm:AddEquipmentViewModel}">
             <views:AddEquipmentView />
         </DataTemplate>
+
+        <DataTemplate DataType="{x:Type vm:UpdateEquipmentViewModel}">
+            <views:UpdateEquipmentView />
+        </DataTemplate>
     </UserControl.Resources>
     
     <Grid>
@@ -129,7 +133,7 @@
 
             <RadioButton Content="✏️" Height="50" Width="50" Margin="5" ToolTip="Update item" Command="{Binding ShowUpdateEquipmentCommand}" IsEnabled="{Binding IsSelectedEquipmentHasValue}" />
 
-            <Button Content="✖" Height="50" Width="50" Margin="5" ToolTip="Remove item" Command="{Binding ShowRemoveEquipmentCommand}" IsEnabled="{Binding IsSelectedEquipmentHasValue}"/>
+            <Button Content="✖" Height="50" Width="50" Margin="5" ToolTip="Remove item" Command="{Binding RemoveEquipmentCommand}" IsEnabled="{Binding IsSelectedEquipmentHasValue}"/>
 
             <Button Content="🗘" Height="50" Width="50" Margin="5" ToolTip="Refresh" Command="{Binding RefreshEquipmentsCommand}"/>
         </StackPanel>
