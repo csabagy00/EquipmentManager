@@ -48,5 +48,14 @@ public class AddEquipmentViewModel : ViewModelBase
             return;
 
         await _eqipmentRepository.AddAsync(new Equipment(Name, SerialNumber, (Status)Status));
+
+        ClearInputFields();
+    }
+
+    private void ClearInputFields()
+    {
+        Name = string.Empty;
+        SerialNumber = string.Empty;
+        Status = null;
     }
 }
